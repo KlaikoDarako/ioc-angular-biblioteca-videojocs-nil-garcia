@@ -28,8 +28,31 @@ ng serve
 
 Projecte base funcional amb la pàgina principal personalitzada i el hot reload comprovat.
 
+## Estat de l'EAC2
+
+Finalitzat
+
+## Estat de l'EAC3
+
+Integració d'una pàgina de catàleg amb gestió dels estats de càrrega, èxit i error.
+
+Formulari reactiu de cerca per text i categoria.
+
+Validació síncrona de la longitud mínima del terme de cerca.
+
+Validador asíncron que comprova si hi ha resultats a l'API REST.
+
+Gestió d'errors i opció de reintentar la darrera consulta.
+
+PENDENT: Historial de cerques
+
 ## Enllaç del repositori
 
 https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia
 
 Branca ra1-setup: https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia/tree/ra1-setup
+
+Branca EAC3 ra1-setup:https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia/tree/ra3-serveis
+
+
+Últim commit: c6b943b — EAC3: exercici 4. integrar formulari de cerca i validador asíncron.
