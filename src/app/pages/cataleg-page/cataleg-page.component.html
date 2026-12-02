@@ -1,0 +1,72 @@
+
+<div class="cataleg-page">
+  <header class="page-header">
+    <h1>Catàleg de Videojocs</h1>
+    <p class="subtitle">Explora el nostre catàleg de videojocs</p>
+  </header>
+
+  <!-- Apunts 7.6 EAC3-->
+  <app-formulari-cerca  (cercaEnviada)="onCerca($event)"/>
+
+  @switch (videojocsService.estat().estat) {
+    @case ('inicial') {
+      <div class="estat-inicial">
+        <p>Inicialitzant...</p>
+      </div>
+    }
+
+    @case ('carregant') {
+      <div class="estat-carregant" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Carregant videojocs...</p>
+      </div>
+    }
+
+    @case ('error') {
+      <div class="estat-error" role="alert">
+        <div class="error-icon" aria-hidden="true">⚠️</div>
+        <h2>Error en carregar els videojocs</h2>
+        <p class="error-missatge">{{ videojocsService.estat().error }}</p>
+        <button type="button" class="btn-reintentar" (click)="reintentar()">
+          Reintentar
+        </button>
+      </div>
+    }
+
+    @case ('exit') {
+      <div class="estat-exit">
+        <div class="videojocs-grid">
+          @for (videojoc of videojocsService.estat().videojocs; track videojoc.id) {
+            <article class="videojoc-card">
+              <div class="videojoc-info">
+                <h3 class="videojoc-titol">{{ videojoc.titol }}</h3>
+
+                <p class="videojoc-categoria">{{ videojoc.categoria }}</p>
+
+                <p class="videojoc-descripcio">{{ videojoc.descripcio }}</p>
+
+                <div class="videojoc-footer">
+                  <span class="videojoc-data">
+                    Llançament: {{ videojoc.dataLlancament }}
+                  </span>
+
+                  <span class="videojoc-puntuacio">
+                    Puntuació: {{ videojoc.puntuacio }}/10
+                  </span>
+                </div>
+
+                @if (videojoc.destacat) {
+                  <span class="videojoc-destacat">★ Destacat</span>
+                }
+              </div>
+            </article>
+          } @empty {
+            <div class="sense-resultats" role="status">
+              <p>No s'ha trobat cap element amb aquests criteris.</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

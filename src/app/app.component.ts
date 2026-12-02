@@ -9,9 +9,10 @@ import { FormulariFiltresComponent } from "./components/formulari-filtres/formul
 
 //EAC3
 import { FormulariNouVideojocComponent } from "./components/formulari-nou-videojoc/formulari-nou-videojoc.component";
+import { CatalegPageComponent } from "./pages/cataleg-page/cataleg-page.component";
 
 @Component({
-  imports: [RouterOutlet, LlistaVideojocsComponent,FormulariFiltresComponent, FormulariNouVideojocComponent],
+  imports: [RouterOutlet, LlistaVideojocsComponent,FormulariFiltresComponent, FormulariNouVideojocComponent, CatalegPageComponent],
   selector: "app-root",
   styleUrl: "./app.component.scss",
   templateUrl: "./app.component.html",
@@ -49,6 +50,8 @@ constructor(){
     (!filtres.categoria || videojoc.categoria === filtres.categoria)
   );
   */
+
+  
   this.videojocsService.cercar({text: filtres.text,categoria: filtres.categoria});
   
   if (this.videojocSeleccionat && !this.videojocsVisibles.some(videojoc =>

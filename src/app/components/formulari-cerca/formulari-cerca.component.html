@@ -1,0 +1,44 @@
+<div class="formulari-cerca">
+  <form [formGroup]="formulari" (ngSubmit)="enviar()" aria-label="Cerca d'elements">
+    <div class="camp-cerca">
+      <label for="text">Cerca per nom o descripció</label>
+      <div class="entrada">
+        <input
+          id="text"
+          type="search"
+          formControlName="text"
+          placeholder="Mínim 3 caràcters"
+          class="input-cerca"
+          [class.invalid]="mostrarErrors"
+          aria-describedby="ajuda-text error-text" />
+        <div class="indicadors">
+          @if (text.pending) {
+            <span class="spinner-petit" aria-hidden="true"></span>
+            <span class="visually-hidden">Comprovant...</span>
+          }
+          @if (text.value) {
+            <button type="button" class="btn-netejar" (click)="netejar()" aria-label="Neteja la cerca">✕</button>
+          }
+        </div>
+      </div>
+      <small id="ajuda-text" class="ajuda">Premeu Retorn o "Cercar" per aplicar els criteris.</small>
+      @if (mostrarErrors) {
+        <p id="error-text" class="missatge-error" role="alert">{{ missatgeError }}</p>
+      }
+    </div>
+
+    <div class="camp-categoria">
+      <label for="categoria">Categoria</label>
+      <select id="categoria" formControlName="categoria">
+        <option value="">Totes les categories</option>
+        @for (categoria of categories; track categoria) {
+          <option [value]="categoria">{{ categoria }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="accions">
+      <button type="submit" class="btn-cercar" [disabled]="formulari.invalid || formulari.pending">Cercar</button>
+    </div>
+  </form>
+</div>
