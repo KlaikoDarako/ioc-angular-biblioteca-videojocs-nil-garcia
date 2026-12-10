@@ -46,13 +46,20 @@ Gestió d'errors i opció de reintentar la darrera consulta.
 
 PENDENT: Historial de cerques
 
+
+## Estat de l'EAC4
+
+S'han realitzat els exercicis 1 i 2
+
 ## Enllaç del repositori
 
 https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia
 
 Branca ra1-setup: https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia/tree/ra1-setup
 
-Branca EAC3 ra1-setup:https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia/tree/ra3-serveis
+Branca EAC3 https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia/tree/ra3-serveis
 
 
 Últim commit: c6b943b — EAC3: exercici 4. integrar formulari de cerca i validador asíncron.
+
+Branca EAC4 https://github.com/KlaikoDarako/ioc-angular-biblioteca-videojocs-nil-garcia/tree/ra4-navegacio

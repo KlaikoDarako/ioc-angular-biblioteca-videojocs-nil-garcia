@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { CriterisCerca, VideojocsService } from '../../services/videojocs.service';
@@ -14,6 +14,12 @@ export class FormulariCercaComponent {
   private readonly videojocsService = inject(VideojocsService);
 
   @Output() cercaEnviada = new EventEmitter<CriterisCerca>();
+
+  @Input() set valorsInicials(criteris: CriterisCerca | undefined) {
+  if (criteris) {
+    this.formulari.patchValue(criteris, { emitEvent: false });
+  }
+}
 
 readonly categories = ['Acció','Aventura','Esports','Estratègia','Rol','Simulació',];
 

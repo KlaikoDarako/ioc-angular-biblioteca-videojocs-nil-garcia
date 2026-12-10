@@ -6,7 +6,9 @@
   </header>
 
   <!-- Apunts 7.6 EAC3-->
-  <app-formulari-cerca  (cercaEnviada)="onCerca($event)"/>
+  <!-- <app-formulari-cerca  (cercaEnviada)="onCerca($event)"/> -->
+
+  <app-formulari-cerca [valorsInicials]="criterisInicials" (cercaEnviada)="onCerca($event)" />
 
   @switch (videojocsService.estat().estat) {
     @case ('inicial') {
@@ -58,6 +60,13 @@
                 @if (videojoc.destacat) {
                   <span class="videojoc-destacat">★ Destacat</span>
                 }
+
+                <button type="button" (click)="veureDetall(videojoc)">
+                  Veure detall
+                </button>
+
+
+
               </div>
             </article>
           } @empty {

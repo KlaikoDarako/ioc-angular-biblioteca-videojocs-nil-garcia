@@ -1,0 +1,91 @@
+
+@if (estat().carregant) {
+  <p role="status">Carregant videojoc...</p>
+
+} @else if (estat().videojoc; as videojoc) {
+
+  <article class="detall">
+
+    <header class="detall-capcalera">
+      <h2>{{ videojoc.titol }}</h2>
+      <span class="categoria">{{ videojoc.categoria }}</span>
+    </header>
+
+<nav class="pestanyes" aria-label="Seccions del detall">
+  <a
+    [routerLink]="[]"
+    [queryParams]="{ tab: 'descripcio' }"
+    queryParamsHandling="merge"
+    [class.activa]="pestanya() === 'descripcio'"
+  >
+    Descripció
+  </a>
+
+  <a
+    [routerLink]="[]"
+    [queryParams]="{ tab: 'estoc' }"
+    queryParamsHandling="merge"
+    [class.activa]="pestanya() === 'estoc'"
+  >
+    Dades del videojoc
+  </a>
+</nav>
+
+    @switch (pestanya()) {
+      @case ('estoc') {
+
+        <dl>
+
+          <dt>Data de llançament</dt>
+          <dd>{{ videojoc.dataLlancament }}</dd>
+
+          <dt>Puntuació</dt>
+          <dd>{{ videojoc.puntuacio | number:'1.1-1' }}</dd>
+
+          <dt>Destacat</dt>
+          <dd>{{ videojoc.destacat ? 'Sí' : 'No' }}</dd>
+
+        </dl>
+
+      }
+      @default {
+
+        <p>{{ videojoc.descripcio }}</p>
+
+      }
+    }
+
+    <div class="accions">
+
+      <button
+        type="button"
+        (click)="canviaPestanya(pestanya() === 'estoc' ? 'descripcio' : 'estoc')"
+      >
+        Canvia de pestanya
+      </button>
+
+      <button
+        type="button"
+        class="secundari"
+        (click)="tornaAlCataleg()"
+      >
+        Torna al catàleg
+      </button>
+
+    </div>
+
+  </article>
+
+} @else {
+
+  <section class="detall">
+
+    <h2>Videojoc no trobat</h2>
+
+    <p>{{ estat().error }}</p>
+
+    <a routerLink="/cataleg">Torna al catàleg</a>
+
+  </section>
+
+}

@@ -81,6 +81,14 @@ export class VideojocsService {
     );
   }
 
+
+  obtenirPerId(id: string): Observable<Videojoc> {
+    return this.http.get<VideojocApiResponse>(`${this.apiUrl}/${id}`).pipe(
+      map(adaptarVideojocApi)
+    );
+  }
+
+
   private obtenirVideojocs(criteris: CriterisCerca): Observable<Videojoc[]> {
     let params = new HttpParams();
     if (criteris.categoria) {

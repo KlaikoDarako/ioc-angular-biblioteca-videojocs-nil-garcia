@@ -1,10 +1,37 @@
 
-<main class="app-shell">
+<a class="salt-contingut" href="#contingut">
+  Saltar al contingut principal
+</a>
+
+<header class="capcalera">
+  <h1>Biblioteca de videojocs</h1>
+  <nav aria-label="Navegació principal">
+    <a routerLink="/cataleg" routerLinkActive="actiu">Catàleg</a>
+    <a routerLink="/estadistiques" routerLinkActive="actiu">Estadístiques</a>
+    <a routerLink="/admin/nou" routerLinkActive="actiu">Administració</a>
+    <a routerLink="/login" routerLinkActive="actiu">Inici de sessió</a>
+  </nav>
+</header>
+
+<nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+  @for (molla of molles(); track molla.url; let ultima = $last) {
+    @if (ultima) {
+      <span aria-current="page">{{ molla.etiqueta }}</span>
+    } @else {
+      <a [routerLink]="molla.url">{{ molla.etiqueta }}</a>
+      <span aria-hidden="true"> › </span>
+    }
+  }
+</nav>
+
+<main id="contingut" class="contenidor">
+  <router-outlet />
+
   <section class="intro">
-    <h1>{{ nomAplicacio }}</h1>
+    <h1>Biblioteca de videojocs</h1>
 
     <p>
-      Aplicació desenvolupada per <strong>Nil Garcia Cuatrecasas</strong>  per a l'<strong>EAC1</strong> de l'assignatura <strong>OA01 Programació Avançada</strong> de l'<strong>Institut Obert de Catalunya (IOC)</strong>.
+      Aplicació desenvolupada per <strong>Nil Garcia Cuatrecasas</strong> per a l'<strong>EAC1/EAC2/EAC3/EAC4</strong> de l'assignatura <strong>OA01 Programació Avançada</strong> de l'<strong>Institut Obert de Catalunya (IOC)</strong>.
     </p>
 
     <p>
@@ -12,7 +39,6 @@
       inicial del projecte Angular i personalitzar la pàgina principal.
     </p>
   </section>
-
 
   <section class="project-card">
     <h2>Dades bàsiques del projecte</h2>
@@ -28,47 +54,6 @@
     <p><strong>Git:</strong> 2.54.0.windows.1</p>
   </section>
 
-  <!--EAC3 update -->
-  <section class="cataleg">
-    <app-cataleg-page />
-  </section>
-
-  <!-- //deprecated with EAC3
-  <section class="cataleg">
-    <h2>Catàleg de videojocs</h2>
-
-    <app-formulari-filtres
-      (aplicarFiltres)="aplicaFiltres($event)">
-    </app-formulari-filtres>
-
-    <app-llista-videojocs
-      [videojocs]="videojocsVisibles"
-      (seleccionar)="videojocSeleccionat = $event">
-    </app-llista-videojocs>
-
-    @if (videojocSeleccionat) {
-      <aside class="detall">
-        <h3>{{ videojocSeleccionat.titol }}</h3>
-        <p>{{ videojocSeleccionat.descripcio }}</p>
-        <p>Categoria: {{ videojocSeleccionat.categoria }}</p>
-        <p>Puntuació: {{ videojocSeleccionat.puntuacio }}</p>
-        <p>Data de llançament: {{ videojocSeleccionat.dataLlancament }}</p>
-
-        <button type="button" (click)="videojocSeleccionat = null">
-          Tanca
-        </button>
-      </aside>
-
-    } @else {
-
-      <p>Selecciona un videojoc per veure'n el detall.</p>
-
-    }
-  </section>
- -->
-
-  <app-formulari-nou-videojoc />
-
   <aside class="note">
     <p><strong>Nota curta:</strong> S'ha escollit el nom Biblioteca de videojocs, però desconec quin serà el contingut de les properes entregues i potser aquest nom no tindrà sentit en els pròxims EAC.</p>
     <p>He afegit informació extra a la targeta en comparació dels apunts proporcionats</p>
@@ -79,8 +64,9 @@
     <p><strong>Nota curta EAC3:</strong> Principalment s'ha utilitzat https://itrascastro.github.io/ioc/da2_oa01/unitat-3/bloc-4/ per a realitzar el exercici.</p>
     <p>S'han modificat les nomenclatures de element per videojoc i adaptat part del codi.</p>
     <p>Te marge de millora, es podria presentar de forma més agradable visualment</p>
-    
+    <p><strong>Nota curta EAC4:</strong> Principalment s'ha utilitzat https://itrascastro.github.io/ioc/da2_oa01/unitat-4/bloc-4/ per a realitzar el exercici.</p>
+    <p>S'han modificat les nomenclatures de element per videojoc i adaptat part del codi.</p>
+    <p>No s'han efectuat tots els exercicis</p>
+
   </aside>
 </main>
-
-<router-outlet/>
